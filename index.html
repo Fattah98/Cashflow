@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Pengurus Cash Flow</title>
+<meta name="claude:search" content="Aplikasi pengurusan cash flow dalam Bahasa Melayu dengan dua template: peribadi dan bisnes. Ada dashboard ringkasan, log transaksi, bajet bulanan, zakat, cukai dan dana kecemasan. Seakan buku akaun atau spreadsheet bajet yang mudah.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7f9;--card:#fff;--tx:#1b2430;--mu:#6b7686;--bd:#e2e6ec;--ac:#0f766e;--in:#15803d;--out:#c2410c;--warn:#b91c1c;--soft:#eef2f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12171d;--card:#1b222b;--tx:#e8edf3;--mu:#93a0b0;--bd:#2c3642;--ac:#2dd4bf;--in:#4ade80;--out:#fb923c;--warn:#f87171;--soft:#232c37}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12171d;--card:#1b222b;--tx:#e8edf3;--mu:#93a0b0;--bd:#2c3642;--ac:#2dd4bf;--in:#4ade80;--out:#fb923c;--warn:#f87171;--soft:#232c37}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:980px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:4px 0 10px}h2{font-size:16px;margin:0 0 10px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;align-items:center;flex-wrap:wrap}
+.tab{flex:1;min-width:130px;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font-weight:600;cursor:pointer;font-size:15px}
+.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+:root:not([data-theme="light"]) .tab.on{color:#06201d}
+input,select{font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);min-width:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.c small{color:var(--mu);display:block}.c b{font-size:19px}
+.in{color:var(--in)}.out{color:var(--out)}.neg{color:var(--warn)}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:6px}
+.row{display:grid;grid-template-columns:130px 1fr 90px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.row span:last-child{text-align:right}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{color:var(--mu);font-weight:600}td.r,th.r{text-align:right}
+.badge{padding:2px 8px;border-radius:99px;font-size:12px;border:1px solid var(--bd);background:var(--soft);color:var(--tx);cursor:pointer}
+.badge.p{border-color:var(--out);color:var(--out)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+button.b{padding:9px 14px;border:0;border-radius:8px;background:var(--ac);color:#fff;font-weight:600;cursor:pointer;font:inherit;font-weight:600}
+:root:not([data-theme="light"]) button.b{color:#06201d}
+button.s{padding:7px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);cursor:pointer;font:inherit}
+.x{background:none;border:0;color:var(--mu);cursor:pointer;font-size:16px}
+.bi{display:flex;gap:6px;align-items:center}.bi input{width:80px}
+details summary{cursor:pointer;font-weight:600}
+ol{padding-left:20px;margin:8px 0}li{margin:4px 0}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;align-items:start}
+.f{display:grid;gap:8px}.f label{font-size:12px;color:var(--mu);display:block;margin-bottom:2px}.f input,.f select,.f textarea{width:100%}
+textarea{font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);min-width:0;resize:vertical}
+.ir{display:grid;grid-template-columns:1fr 56px 84px 24px;gap:6px}
+.sheet{background:#fff;color:#111;border:1px solid var(--bd);border-radius:6px;padding:22px;font-size:13px}
+.sheet table{font-size:12px}.sheet th{color:#555;border-bottom:2px solid #111}.sheet td{border-bottom:1px solid #ddd}
+.sheet h3{margin:0 0 4px;font-size:18px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--bd);margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:4px;flex-wrap:nowrap}
+.tab{min-width:0;padding:7px 2px;font-size:11px;border:0;background:none;line-height:1.25}
+.w{padding-bottom:96px}.mrow{margin-bottom:10px}
+@media print{.noprint{display:none!important}body{background:#fff}.dg{display:block}.sheet{border:0;padding:0}}
+.mu{color:var(--mu);font-size:13px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f766e">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cash Flow">
+</head>
+<body>
+<div class="w">
+<h1 class="noprint">💰 Pengurus Cash Flow</h1>
+<div class="mrow noprint"><input type="month" id="mo" onchange="M=this.value;draw()" aria-label="Bulan"></div>
+<div class="tabs noprint">
+<button class="tab" id="tp" onclick="sw('p')">👤 Peribadi</button>
+<button class="tab" id="tb" onclick="sw('b')">🏪 Bisnes</button>
+<button class="tab" id="td" onclick="sw('d')">📄 Dokumen</button>
+<button class="tab" id="th" onclick="sw('h')">💳 Hutang</button>
+<button class="tab" id="ta" onclick="sw('a')">🧰 Alat</button>
+
+</div>
+<div id="app"></div>
+<details class="box noprint" open>
+<summary>📖 Panduan ringkas (5 langkah)</summary>
+<ol>
+<li>Pilih tab <b>Peribadi</b> atau <b>Bisnes</b>, kemudian pilih bulan di sebelahnya.</li>
+<li>Isi borang <b>Tambah transaksi</b>: tarikh, jenis, kategori, jumlah, kaedah dan status. Tekan <b>Tambah</b>.</li>
+<li>Ringkasan dan graf dikemas kini secara automatik. Hanya transaksi berstatus <b>Selesai</b> dikira. Klik lencana status untuk tukar ke <b>Belum</b> atau sebaliknya.</li>
+<li>Ubah nilai pada <b>Bajet &amp; komitmen</b> (RM atau %). Zakat, cukai, dana kecemasan dan simpanan dikira daripada peratusan.</li>
+<li>Padam contoh data dengan butang ×, atau guna <b>Pulihkan data contoh</b>. Data disimpan dalam pelayar anda sahaja pada peranti ini.</li>
+</ol>
+<p class="mu"><b>Rumus:</b> Baki bersih = masuk − keluar. Kadar simpanan (peribadi) = (baki bersih + simpanan &amp; dana kecemasan) ÷ masuk. Margin (bisnes) = baki bersih ÷ jualan. Anggaran cukai, zakat dan dana kecemasan bisnes dikira atas untung operasi (jualan tolak kos selain cukai, zakat dan dana). Kadar cukai 15% dan zakat 2.5% ialah anggaran lalai, sila laraskan mengikut keadaan anda.</p>
+</details>
+</div>
+<script>
+var CATS={p:{m:["Gaji","Bonus","Pendapatan Sampingan","Lain-lain Masuk"],k:["Sewa/Ansuran","Makanan","Pengangkutan","Bil & Utiliti","Insurans","Hiburan","Zakat","Dana Kecemasan","Simpanan","Lain-lain"]},
+b:{m:["Jualan","Pendapatan Lain"],k:["Bahan/Stok","Gaji Pekerja","Sewa Premis","Pemasaran","Utiliti","Cukai","Zakat Perniagaan","Dana Kecemasan","Lain-lain"]}};
+var GOAL=["Zakat","Zakat Perniagaan","Cukai","Dana Kecemasan","Simpanan"];
+var LEVY=["Cukai","Zakat Perniagaan","Dana Kecemasan"];
+var SAVE=["Dana Kecemasan","Simpanan"];
+var KAED=["Bank/Transfer","Tunai","Kad Kredit","E-Wallet","Cek"];
+var T="p",S=null,confirmReset=false;
+var now=new Date(),M=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
+function sample(){
+ function t(d,m,c,a,k,s,n){return {d:M+"-"+String(d).padStart(2,"0"),j:m,c:c,a:a,k:k,s:s||"Selesai",n:n||""}}
+ return {
+ p:{tx:[t(1,"M","Gaji",4500,"Bank/Transfer","Selesai","Gaji bulanan"),t(10,"M","Pendapatan Sampingan",600,"E-Wallet","Selesai","Freelance"),
+ t(2,"K","Sewa/Ansuran",1200,"Bank/Transfer"),t(5,"K","Makanan",280,"Kad Kredit"),t(14,"K","Makanan",310,"E-Wallet"),t(28,"K","Makanan",120,"Tunai","Belum","Belanja hujung bulan"),
+ t(6,"K","Pengangkutan",120,"E-Wallet","Selesai","Petrol"),t(18,"K","Pengangkutan",90,"E-Wallet","Selesai","Tol"),t(8,"K","Bil & Utiliti",230,"Bank/Transfer"),
+ t(3,"K","Insurans",200,"Bank/Transfer"),t(20,"K","Hiburan",85,"Kad Kredit"),t(11,"K","Zakat",112.5,"Bank/Transfer","Selesai","Zakat pendapatan"),
+ t(2,"K","Dana Kecemasan",450,"Bank/Transfer"),t(2,"K","Simpanan",450,"Bank/Transfer")],
+ bud:[{c:"Sewa/Ansuran",m:"rm",v:1200},{c:"Makanan",m:"rm",v:800},{c:"Pengangkutan",m:"rm",v:300},{c:"Bil & Utiliti",m:"rm",v:250},{c:"Insurans",m:"rm",v:200},{c:"Hiburan",m:"rm",v:150},{c:"Zakat",m:"pct",v:2.5},{c:"Dana Kecemasan",m:"pct",v:10},{c:"Simpanan",m:"pct",v:10}]},
+ b:{tx:[t(3,"M","Jualan",9800,"Bank/Transfer","Selesai","Jualan minggu 1"),t(10,"M","Jualan",7600,"Tunai"),t(17,"M","Jualan",4200,"E-Wallet"),t(20,"M","Pendapatan Lain",300,"Bank/Transfer"),
+ t(4,"K","Bahan/Stok",3100,"Bank/Transfer","Selesai","Pembekal"),t(15,"K","Bahan/Stok",1200,"Tunai"),t(25,"K","Gaji Pekerja",2500,"Bank/Transfer"),t(1,"K","Sewa Premis",1000,"Bank/Transfer"),
+ t(9,"K","Pemasaran",450,"Kad Kredit","Selesai","Iklan"),t(12,"K","Utiliti",280,"Bank/Transfer"),t(22,"K","Cukai",800,"Bank/Transfer","Selesai","Ansuran cukai"),
+ t(23,"K","Zakat Perniagaan",150,"Bank/Transfer","Belum"),t(24,"K","Dana Kecemasan",600,"Bank/Transfer")],
+ bud:[{c:"Bahan/Stok",m:"rm",v:4000},{c:"Gaji Pekerja",m:"rm",v:2500},{c:"Sewa Premis",m:"rm",v:1000},{c:"Pemasaran",m:"rm",v:500},{c:"Utiliti",m:"rm",v:300},{c:"Cukai",m:"pct",v:15},{c:"Zakat Perniagaan",m:"pct",v:2.5},{c:"Dana Kecemasan",m:"pct",v:10}]}};
+}
+try{S=JSON.parse(localStorage.getItem("cf_v1"))}catch(e){}
+if(!S||!S.p||!S.b)S=sample();
+function save(){try{localStorage.setItem("cf_v1",JSON.stringify(S))}catch(e){}}
+function fmt(n){return "RM "+n.toLocaleString("ms-MY",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function calc(){
+ var tx=S[T].tx.filter(function(x){return x.d.indexOf(M)===0});
+ var r={tx:tx,m:0,k:0,pend:0,cat:{}};
+ tx.forEach(function(x){
+  if(x.s!=="Selesai"){r.pend+=x.a;return}
+  if(x.j==="M")r.m+=x.a;else{r.k+=x.a;r.cat[x.c]=(r.cat[x.c]||0)+x.a}
+ });
+ r.net=r.m-r.k;
+ var saved=0;SAVE.forEach(function(c){saved+=r.cat[c]||0});
+ var opK=r.k;LEVY.forEach(function(c){opK-=r.cat[c]||0});
+ r.base=T==="p"?r.m:Math.max(0,r.m-opK);
+ r.rate=r.m>0?(T==="p"?(r.net+saved)/r.m:r.net/r.m)*100:0;
+ return r;
+}
+function sw(t){T=t;draw()}
+function draw(){
+ document.getElementById("tp").className="tab"+(T==="p"?" on":"");
+ document.getElementById("tb").className="tab"+(T==="b"?" on":"");
+ document.getElementById("mo").value=M;document.getElementById("td").className="tab"+(T==="d"?" on":"");document.getElementById("th").className="tab"+(T==="h"?" on":"");document.getElementById("ta").className="tab"+(T==="a"?" on":"");document.getElementById("mo").style.display=(T==="d"||T==="h"||T==="a")?"none":"";if(T==="d"){drawDoc();return}if(T==="h"){drawH();return}if(T==="a"){drawA();return}
+ var r=calc(),mx=Math.max(r.m,r.k,1),h=RB();
+ h+='<div class="cards">'+
+ '<div class="c"><small>Jumlah masuk</small><b class="in">'+fmt(r.m)+'</b></div>'+
+ '<div class="c"><small>Jumlah keluar</small><b class="out">'+fmt(r.k)+'</b></div>'+
+ '<div class="c"><small>Baki bersih</small><b class="'+(r.net<0?"neg":"")+'">'+fmt(r.net)+'</b></div>'+
+ '<div class="c"><small>'+(T==="p"?"Kadar simpanan":"Margin bersih")+'</small><b class="'+(r.rate<0?"neg":"")+'">'+r.rate.toFixed(1)+'%</b></div></div>';
+ if(r.pend>0)h+='<p class="mu">⏳ Belum selesai (tidak dikira): '+fmt(r.pend)+'</p>';
+ // graf
+ var cats=Object.keys(r.cat).sort(function(a,b){return r.cat[b]-r.cat[a]});
+ h+='<div class="g2"><div class="box"><h2>Masuk vs keluar</h2>'+
+ '<div class="row"><span>Masuk</span><div class="bar"><i style="width:'+r.m/mx*100+'%;background:var(--in)"></i></div><span>'+fmt(r.m)+'</span></div>'+
+ '<div class="row"><span>Keluar</span><div class="bar"><i style="width:'+r.k/mx*100+'%;background:var(--out)"></i></div><span>'+fmt(r.k)+'</span></div>'+
+ '<div class="row"><span>Baki</span><div class="bar"><i style="width:'+Math.max(0,r.net)/mx*100+'%;background:var(--ac)"></i></div><span>'+fmt(r.net)+'</span></div></div>';
+ h+='<div class="box"><h2>Perbelanjaan ikut kategori</h2>';
+ if(!cats.length)h+='<p class="mu">Tiada data bulan ini.</p>';
+ cats.forEach(function(c){var p=r.k?r.cat[c]/r.k*100:0;
+  h+='<div class="row"><span>'+esc(c)+'</span><div class="bar"><i style="width:'+p+'%;background:var(--out)"></i></div><span>'+p.toFixed(0)+'%</span></div>'});
+ h+='</div></div>';
+ // bajet
+ h+='<div class="box"><h2>Bajet &amp; komitmen tetap</h2><div class="sc"><table><tr><th>Kategori</th><th>Tetapan</th><th class="r">Sasaran</th><th class="r">Sebenar</th><th style="min-width:110px">Kemajuan</th><th>Status</th></tr>';
+ S[T].bud.forEach(function(b,i){
+  var tg=b.m==="rm"?b.v:r.base*b.v/100,ac=r.cat[b.c]||0,p=tg?ac/tg*100:0,goal=GOAL.indexOf(b.c)>-1,col,st;
+  if(goal){col=p>=100?"var(--in)":"var(--ac)";st=p>=100?"✅ Tercapai":"Baki "+fmt(Math.max(0,tg-ac))}
+  else{col=p>100?"var(--warn)":p>80?"var(--out)":"var(--in)";st=p>100?"⚠️ Lebih "+fmt(ac-tg):"✅ Dalam bajet"}
+  h+='<tr><td>'+esc(b.c)+'</td><td><div class="bi"><input type="number" min="0" step="any" value="'+b.v+'" onchange="setB('+i+',this.value)"> '+(b.m==="rm"?"RM":"% "+(T==="p"?"masuk":"untung"))+'</div></td><td class="r">'+fmt(tg)+'</td><td class="r">'+fmt(ac)+'</td><td><div class="bar"><i style="width:'+Math.min(100,p)+'%;background:'+col+'"></i></div></td><td>'+st+'</td></tr>'});
+ h+='</table></div></div>';
+ // borang
+ var td=M===now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")?now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0"):M+"-01";
+ h+='<div class="box"><h2>Tambah transaksi</h2><div class="form">'+
+ '<input type="date" id="fd" value="'+td+'">'+
+ '<select id="fj" onchange="fc()"><option value="K">Keluar</option><option value="M">Masuk</option></select>'+
+ '<select id="fc"></select>'+
+ '<input type="number" id="fa" min="0" step="any" placeholder="Jumlah (RM)">'+
+ '<select id="fk">'+KAED.map(function(k){return "<option>"+k+"</option>"}).join("")+'</select>'+
+ '<select id="fs"><option>Selesai</option><option>Belum</option></select>'+
+ '<input id="fn" placeholder="Catatan"><button class="b" onclick="add()">Tambah</button></div></div>';
+ // log
+ var rows=r.tx.slice().sort(function(a,b){return a.d<b.d?1:-1});
+ h+='<div class="box"><h2>Log transaksi ('+rows.length+')</h2><div class="sc"><table><tr><th>Tarikh</th><th>Kategori</th><th>Jenis</th><th>Kaedah</th><th>Status</th><th>Catatan</th><th class="r">Jumlah</th><th></th></tr>';
+ if(!rows.length)h+='<tr><td colspan="8" class="mu">Belum ada transaksi bulan ini.</td></tr>';
+ rows.forEach(function(x){var i=S[T].tx.indexOf(x);
+  h+='<tr><td>'+x.d+'</td><td>'+esc(x.c)+'</td><td class="'+(x.j==="M"?"in":"out")+'">'+(x.j==="M"?"Masuk":"Keluar")+'</td><td>'+esc(x.k)+'</td><td><span class="badge'+(x.s==="Belum"?" p":"")+'" onclick="tg('+i+')">'+x.s+'</span></td><td>'+esc(x.n)+'</td><td class="r '+(x.j==="M"?"in":"out")+'">'+(x.j==="M"?"+":"−")+fmt(x.a)+'</td><td><button class="x" onclick="del('+i+')" aria-label="Padam">×</button></td></tr>'});
+ h+='</table></div></div>';
+ h+='<button class="s" onclick="rst()">'+(confirmReset?"Klik lagi untuk sahkan (data anda akan diganti)":"Pulihkan data contoh")+'</button>';
+ document.getElementById("app").innerHTML=h;fc();
+}
+function fc(){var j=document.getElementById("fj").value;document.getElementById("fc").innerHTML=CATS[T][j.toLowerCase()].map(function(c){return "<option>"+esc(c)+"</option>"}).join("")}
+function add(){
+ var a=parseFloat(document.getElementById("fa").value),d=document.getElementById("fd").value;
+ if(!(a>0)||!d){document.getElementById("fa").focus();return}
+ S[T].tx.push({d:d,j:document.getElementById("fj").value,c:document.getElementById("fc").value,a:a,k:document.getElementById("fk").value,s:document.getElementById("fs").value,n:document.getElementById("fn").value});
+ if(d.slice(0,7)!==M)M=d.slice(0,7);
+ save();draw();
+}
+function del(i){S[T].tx.splice(i,1);save();draw()}
+function tg(i){var x=S[T].tx[i];x.s=x.s==="Selesai"?"Belum":"Selesai";save();draw()}
+function setB(i,v){S[T].bud[i].v=Math.max(0,parseFloat(v)||0);save();draw()}
+function rst(){if(!confirmReset){confirmReset=true;draw();return}confirmReset=false;var dd=S.d,hh=S.h,aa=S.a,p1=S.pl,p2=S.g,p3=S.pg;S=sample();S.d=dd;S.h=hh;S.a=aa;S.pl=p1;S.g=p2;S.pg=p3;save();draw()}
+var PF={"Quotation":"QT","Invois":"INV","Resit Bayaran":"RCT","Nota Serahan":"DO","Pesanan Belian":"PO"};
+function ds(){return now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0")}
+function defDoc(){return {t:"Quotation",no:"QT-"+now.getFullYear()+"-001",tk:ds(),sah:"",co:{n:"Nama Bisnes Anda",a:"No. 1, Jalan Contoh\n50000 Kuala Lumpur",tel:"012-345 6789",ssm:"SSM 123456-X",bank:"Maybank 1234 5678 9012 (Nama Bisnes Anda)"},c:{n:"Pelanggan Contoh Sdn Bhd",a:"Alamat pelanggan",tel:""},it:[{d:"Perkhidmatan reka bentuk logo",q:1,p:1500},{d:"Cetakan kad perniagaan (kotak)",q:2,p:250}],dk:0,tx:0,nt:"Bayaran 50% pendahuluan, baki selepas kerja siap."}}
+if(!S.d){S.d=defDoc()}
+if(!S.h){S.h=[{n:"Pelanggan Contoh Sdn Bhd",r:"INV-2026-001",tk:ds(),ak:"",a:2000,b:500,ct:"Contoh: baki belum dibayar"}]}
+function nl(s){return esc(s).replace(/\n/g,"<br>")}
+function tot(){var d=S.d,s=0;d.it.forEach(function(x){s+=x.q*x.p});var dc=s*d.dk/100,b=s-dc,t=b*d.tx/100;return {s:s,dc:dc,t:t,g:b+t}}
+function sd(k,v){var p=k.split("."),o=S.d;for(var i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=(k==="dk"||k==="tx")?(parseFloat(v)||0):v;save();pv()}
+function si(i,f,v){S.d.it[i][f]=f==="d"?v:(parseFloat(v)||0);save();pv()}
+function ai(){S.d.it.push({d:"",q:1,p:0});save();drawDoc()}
+function di(i){S.d.it.splice(i,1);save();drawDoc()}
+function stp(v){var d=S.d,m=d.no.match(/^[A-Z]+-(\d{4}-\d{3})$/);d.t=v;if(m)d.no=PF[v]+"-"+m[1];save();drawDoc()}
+function rekod(){var d=S.d,t=tot();S.b.tx.push({d:d.tk,j:"M",c:"Jualan",a:Math.round(t.g*100)/100,k:"Bank/Transfer",s:d.t==="Resit Bayaran"?"Selesai":"Belum",n:d.no+" "+d.c.n});save();document.getElementById("rm").textContent="✅ Direkod dalam tab Bisnes ("+(d.t==="Resit Bayaran"?"Selesai":"Belum")+"). Elakkan tekan dua kali."}
+function pv(){
+ var d=S.d,t=tot(),y=d.t,q=y==="Quotation",iv=y==="Invois",rc=y==="Resit Bayaran",dn=y==="Nota Serahan",po=y==="Pesanan Belian";
+ var h=`<div class="sheet"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div>${d.logo?`<img src="${d.logo}" alt="" style="max-height:60px;max-width:180px;display:block;margin-bottom:6px">`:""}<h3>${esc(d.co.n)}</h3><div>${nl(d.co.a)}</div><div>${esc(d.co.tel)}${d.co.ssm?" · "+esc(d.co.ssm):""}</div></div><div style="text-align:right"><h3 style="text-transform:uppercase">${esc(y)}</h3><div>No: <b>${esc(d.no)}</b></div><div>Tarikh: ${esc(d.tk)}</div>${d.sah&&(q||iv)?`<div>${q?"Sah sehingga":"Akhir bayar"}: ${esc(d.sah)}</div>`:""}</div></div>`;
+ h+=`<p><b>${dn?"Dihantar kepada":rc?"Diterima daripada":po?"Pembekal":"Kepada"}:</b><br>${esc(d.c.n)}<br>${nl(d.c.a)}${d.c.tel?"<br>"+esc(d.c.tel):""}</p>`;
+ h+=`<div class="sc"><table><tr><th>#</th><th>Perihal</th><th class="r">Kuantiti</th>${dn?"":'<th class="r">Harga (RM)</th><th class="r">Jumlah (RM)</th>'}</tr>`;
+ d.it.forEach(function(x,i){h+=`<tr><td>${i+1}</td><td style="white-space:normal">${esc(x.d)}</td><td class="r">${x.q}</td>${dn?"":`<td class="r">${x.p.toFixed(2)}</td><td class="r">${(x.q*x.p).toFixed(2)}</td>`}</tr>`});
+ h+="</table></div>";
+ if(!dn){h+=`<div style="text-align:right;margin-top:10px">Subjumlah: ${fmt(t.s)}<br>${d.dk>0?`Diskaun (${d.dk}%): −${fmt(t.dc)}<br>`:""}${d.tx>0?`SST/Cukai (${d.tx}%): ${fmt(t.t)}<br>`:""}<b style="font-size:15px">${rc?"Jumlah diterima":"Jumlah"}: ${fmt(t.g)}</b></div>`}
+ if(d.nt)h+=`<p><b>Nota/terma:</b><br>${nl(d.nt)}</p>`;
+ if((q||iv)&&d.co.bank)h+=`<p><b>Maklumat bayaran:</b><br>${nl(d.co.bank)}</p>`;
+ if(rc)h+="<p>Terima kasih. Bayaran telah diterima.</p>";
+ h+=`<div style="display:flex;justify-content:space-between;margin-top:36px;gap:20px"><div style="border-top:1px solid #111;padding-top:4px;min-width:130px">${dn?"Diterima oleh":po?"Pembekal":"Pelanggan"}</div><div style="border-top:1px solid #111;padding-top:4px;min-width:130px">Disahkan oleh</div></div></div>`;
+ document.getElementById("pv").innerHTML=h;
+}
+function drawDoc(){
+ var d=S.d;
+ function I(l,k,v,tp){return `<div><label>${l}</label><input ${tp?'type="'+tp+'" ':""}value="${esc(v)}" oninput="sd('${k}',this.value)"></div>`}
+ function A(l,k,v){return `<div><label>${l}</label><textarea rows="2" oninput="sd('${k}',this.value)">${esc(v)}</textarea></div>`}
+ var h='<div class="dg"><div class="box noprint f"><h2>Template dokumen</h2><div><label>Jenis dokumen</label><select onchange="stp(this.value)">'+Object.keys(PF).map(function(k){return `<option${k===d.t?" selected":""}>${k}</option>`}).join("")+"</select></div>"+
+ I("Nombor","no",d.no)+I("Tarikh","tk",d.tk,"date")+I("Sah sehingga / akhir bayar (pilihan)","sah",d.sah,"date")+
+ "<h2>Maklumat bisnes anda</h2>"+LG(d)+I("Nama bisnes","co.n",d.co.n)+A("Alamat","co.a",d.co.a)+I("Telefon","co.tel",d.co.tel)+I("No. SSM / cukai","co.ssm",d.co.ssm)+A("Akaun bank","co.bank",d.co.bank)+
+ "<h2>Pelanggan</h2>"+PS()+I("Nama","c.n",d.c.n)+A("Alamat","c.a",d.c.a)+I("Telefon","c.tel",d.c.tel)+
+ "<h2>Item</h2><div class=\"ir mu\"><span>Perihal</span><span>Kuantiti</span><span>Harga</span><span></span></div>"+
+ d.it.map(function(x,i){return `<div class="ir"><input value="${esc(x.d)}" oninput="si(${i},'d',this.value)"><input type="number" min="0" step="any" value="${x.q}" oninput="si(${i},'q',this.value)"><input type="number" min="0" step="any" value="${x.p}" oninput="si(${i},'p',this.value)"><button class="x" onclick="di(${i})" aria-label="Buang">×</button></div>`}).join("")+
+ '<div><button class="s" onclick="ai()">+ Tambah item</button></div>'+
+ I("Diskaun (%)","dk",d.dk,"number")+I("SST / cukai (%)","tx",d.tx,"number")+A("Nota / terma","nt",d.nt)+
+ '</div><div><div id="pv"></div><p class="mu noprint">Cetak atau simpan PDF: guna Export → PDF pada halaman artifak ini. Maklumat bisnes dan pelanggan disimpan dalam pelayar.</p><div class="noprint">'+(d.t==="Invois"?'<button class="s" onclick="ph()">Simpan ke senarai hutang</button> ':"")+'<button class="b" onclick="rekod()"'+(d.t==="Quotation"||d.t==="Nota Serahan"?" disabled":"")+'>Rekod ke cash flow bisnes</button> <span class="mu" id="rm">'+(d.t==="Quotation"||d.t==="Nota Serahan"?"Tersedia untuk Invois, Resit dan Pesanan Belian sahaja.":"")+'</span></div></div></div>';
+ document.getElementById("app").innerHTML=h;pv();
+}
+function rekod(){var d=S.d,t=tot(),po=d.t==="Pesanan Belian",sl=d.t==="Resit Bayaran";S.b.tx.push({d:d.tk,j:po?"K":"M",c:po?"Bahan/Stok":"Jualan",a:Math.round(t.g*100)/100,k:"Bank/Transfer",s:sl?"Selesai":"Belum",n:d.no+" "+d.c.n});save();document.getElementById("rm").textContent="✅ Direkod dalam tab Bisnes ("+(po?"Keluar":"Masuk")+", "+(sl?"Selesai":"Belum")+"). Elakkan tekan dua kali."}
+function LG(d){return '<div><label>Logo (pilihan)</label><input type="file" accept="image/*" onchange="lg(this)">'+(d.logo?'<button class="s" style="margin-top:6px" onclick="rl()">Buang logo</button>':"")+"</div>"}
+function lg(el){var f=el.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,240/im.width),c=document.createElement("canvas");c.width=Math.max(1,im.width*k);c.height=Math.max(1,im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);try{S.d.logo=c.toDataURL("image/png");save()}catch(e){}drawDoc()};im.src=r.result};r.readAsDataURL(f)}
+function rl(){delete S.d.logo;save();drawDoc()}
+function ph(){var d=S.d,t=tot();S.h.push({n:d.c.n,r:d.no,tk:d.tk,ak:d.sah,a:Math.round(t.g*100)/100,b:0,ct:""});save();document.getElementById("rm").textContent="✅ Ditambah ke senarai hutang (tab Hutang)."}
+function ahp(){var a=parseFloat(document.getElementById("ha").value),n=document.getElementById("hn").value.trim();if(!n||!(a>0)){document.getElementById("hn").focus();return}S.h.push({n:n,r:document.getElementById("hr").value,tk:ds(),ak:document.getElementById("hk").value,a:a,b:0,ct:""});save();drawH()}
+function pay(i){var v=parseFloat(document.getElementById("py"+i).value);if(!(v>0))return;var x=S.h[i];x.b=Math.min(x.a,x.b+v);save();drawH()}
+function dh(i){S.h.splice(i,1);save();drawH()}
+function drawH(){
+ var h=S.h,td=ds(),jt=0,jb=0,jl=0;
+ h.forEach(function(x){var b=x.a-x.b;jt+=x.a;if(b>0){jb+=b;if(x.ak&&x.ak<td)jl+=b}});
+ var o='<div class="cards"><div class="c"><small>Jumlah invois</small><b>'+fmt(jt)+'</b></div><div class="c"><small>Belum dibayar</small><b class="out">'+fmt(jb)+'</b></div><div class="c"><small>Lewat tempoh</small><b class="'+(jl>0?"neg":"")+'">'+fmt(jl)+'</b></div></div>';
+ o+='<div class="box"><h2>Tambah hutang pelanggan</h2><div class="form"><input id="hn" placeholder="Nama pelanggan"><input id="hr" placeholder="No. invois"><input id="ha" type="number" min="0" step="any" placeholder="Jumlah (RM)"><input id="hk" type="date" aria-label="Akhir bayar"><button class="b" onclick="ahp()">Tambah</button></div></div>';
+ o+='<div class="box"><h2>Senarai hutang pelanggan ('+h.length+')</h2><div class="sc"><table><tr><th>Pelanggan</th><th>Rujukan</th><th>Akhir bayar</th><th class="r">Jumlah</th><th class="r">Dibayar</th><th class="r">Baki</th><th>Status</th><th>Terima bayaran</th><th></th></tr>';
+ if(!h.length)o+='<tr><td colspan="9" class="mu">Tiada rekod.</td></tr>';
+ h.forEach(function(x,i){var b=x.a-x.b,st=b<=0?"✅ Selesai":(x.ak&&x.ak<td?"⚠️ Lewat":"Belum");
+  o+='<tr><td>'+esc(x.n)+'</td><td>'+esc(x.r)+'</td><td>'+esc(x.ak||"-")+'</td><td class="r">'+fmt(x.a)+'</td><td class="r">'+fmt(x.b)+'</td><td class="r"><b>'+fmt(b)+'</b></td><td>'+st+'</td><td>'+(b>0?'<div class="bi"><input id="py'+i+'" type="number" min="0" step="any" placeholder="RM"><button class="s" onclick="pay('+i+')">Bayar</button></div>':"")+'</td><td><button class="x" onclick="dh('+i+')" aria-label="Padam">×</button></td></tr>'});
+ o+='</table></div><p class="mu">Senarai ini berasingan daripada log cash flow. Apabila pelanggan membayar, rekod juga melalui Resit Bayaran supaya masuk ke tab Bisnes. Invois yang direkod ke cash flow berstatus Belum, jadi tukar kepada Selesai bila wang diterima.</p></div>';
+ document.getElementById("app").innerHTML=o;
+}
+if(!S.a){S.a={c:{k:10,m:40,f:1500},stok:[{n:"Produk contoh",q:20,m:5,h:10},{n:"Bahan contoh",q:3,m:5,h:25}]}}
+function ck(i,v){S.a.c[["k","m","f"][i]]=parseFloat(v)||0;save();cr()}
+function cr(){var c=S.a.c,hj=c.m<100?c.k/(1-c.m/100):0,u=hj-c.k,be=u>0?Math.ceil(c.f/u):0;document.getElementById("cr").innerHTML="Harga jual disyorkan: <b>"+fmt(hj)+"</b><br>Untung seunit: "+fmt(u)+"<br>Titik pulang modal: <b>"+be+" unit sebulan</b> (jualan "+fmt(be*hj)+")"}
+function as(){var n=document.getElementById("sn").value.trim();if(!n){document.getElementById("sn").focus();return}S.a.stok.push({n:n,q:parseFloat(document.getElementById("sq").value)||0,m:parseFloat(document.getElementById("sm").value)||0,h:parseFloat(document.getElementById("sh").value)||0});save();drawA()}
+function sq(i,d){var x=S.a.stok[i];x.q=Math.max(0,x.q+d);save();drawA()}
+function ds2(i){S.a.stok.splice(i,1);save();drawA()}
+function bj(){var t=document.getElementById("bk");t.value=JSON.stringify(S);t.focus();t.select();document.getElementById("bm").textContent="Kod dijana. Salin semua teks ini dan simpan di tempat selamat."}
+function bp(){var m=document.getElementById("bm");try{var o=JSON.parse(document.getElementById("bk").value);if(!o.p||!o.b||!o.p.tx||!o.b.tx)throw 0;S=o;if(!S.d)S.d=defDoc();if(!S.h)S.h=[];if(!S.a)S.a={c:{k:10,m:40,f:1500},stok:[]};if(!S.pl)S.pl=[];if(!S.g)S.g=[];if(!S.pg)S.pg=[];save();m.textContent="✅ Data dipulihkan. Tekan mana-mana tab untuk lihat."}catch(e){m.textContent="Kod tidak sah. Pastikan anda tampal keseluruhan kod sandaran."}}
+function drawA(){
+ var a=S.a,c=a.c,nv=0,lw=0;
+ a.stok.forEach(function(x){nv+=x.q*x.h;if(x.q<=x.m)lw++});
+ var o='<div class="box"><h2>🧮 Kalkulator harga &amp; titik pulang modal</h2><div class="form"><div><label class="mu">Kos seunit (RM)</label><input type="number" step="any" value="'+c.k+'" oninput="ck(0,this.value)"></div><div><label class="mu">Margin sasaran (%)</label><input type="number" step="any" value="'+c.m+'" oninput="ck(1,this.value)"></div><div><label class="mu">Kos tetap sebulan (RM)</label><input type="number" step="any" value="'+c.f+'" oninput="ck(2,this.value)"></div></div><div id="cr" style="margin-top:10px"></div></div>';
+ o+='<div class="box"><h2>📦 Stok ringkas</h2>'+(lw?'<p class="neg">⚠️ '+lw+' item stok rendah, sila tambah stok.</p>':'')+'<div class="form"><input id="sn" placeholder="Nama produk"><input id="sq" type="number" placeholder="Baki"><input id="sm" type="number" placeholder="Paras minimum"><input id="sh" type="number" step="any" placeholder="Kos seunit (RM)"><button class="b" onclick="as()">Tambah</button></div><div class="sc" style="margin-top:8px"><table><tr><th>Produk</th><th class="r">Baki</th><th class="r">Min</th><th class="r">Nilai</th><th>Status</th><th>Laras</th><th></th></tr>';
+ if(!a.stok.length)o+='<tr><td colspan="7" class="mu">Tiada item.</td></tr>';
+ a.stok.forEach(function(x,i){o+='<tr><td>'+esc(x.n)+'</td><td class="r">'+x.q+'</td><td class="r">'+x.m+'</td><td class="r">'+fmt(x.q*x.h)+'</td><td>'+(x.q<=x.m?'<span class="neg">⚠️ Rendah</span>':'✅ Cukup')+'</td><td><button class="s" onclick="sq('+i+',-1)">−1</button> <button class="s" onclick="sq('+i+',1)">+1</button></td><td><button class="x" onclick="ds2('+i+')" aria-label="Padam">×</button></td></tr>'});
+ o+='</table></div><p class="mu">Nilai stok keseluruhan: <b>'+fmt(nv)+'</b></p></div>';
+ o+=AX();o+='<div class="box"><h2>💾 Sandaran data</h2><p class="mu">Data disimpan dalam pelayar peranti ini sahaja. Jana kod, salin dan simpan dalam Nota telefon. Tampal semula untuk memulihkan atau pindah ke peranti lain.</p><textarea id="bk" rows="4" style="width:100%"></textarea><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="s" onclick="bj()">Jana kod sandaran</button><button class="s" onclick="bp()">Pulihkan daripada kod</button></div><p class="mu" id="bm"></p></div>';
+ o+='<div class="box"><h2>📲 Guna seperti app</h2><p class="mu">Aplikasi ini dipasang pada skrin utama dan boleh dibuka tanpa internet. Gunakan sandaran data secara berkala, terutama sebelum membersihkan data pelayar.</p></div>';
+ document.getElementById("app").innerHTML=o;cr();
+}
+if(!S.pl)S.pl=[];
+if(!S.g)S.g=[{n:"Pekerja contoh",g:1800}];
+if(!S.pg)S.pg=[{t:"Bayar sewa premis",tk:addm(ds().slice(0,8)+"01",1,0),u:"Bulanan"}];
+var AM="";
+function dl(t){return Math.round((new Date(t+"T00:00:00")-new Date(ds()+"T00:00:00"))/864e5)}
+function addm(s,m,y){var d=new Date(s+"T00:00:00");d.setMonth(d.getMonth()+m);d.setFullYear(d.getFullYear()+y);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function ntx(n){return n<0?'<span class="neg">lewat '+(-n)+' hari</span>':n===0?"hari ini":n+" hari lagi"}
+function RB(){var u=S.pg.filter(function(x){return dl(x.tk)<=7}).sort(function(a,b){return a.tk<b.tk?-1:1});if(!u.length)return"";return '<div class="box" style="border-color:var(--out)"><b>🔔 Peringatan</b>'+u.map(function(x){return "<div>"+esc(x.t)+": "+ntx(dl(x.tk))+"</div>"}).join("")+"</div>"}
+function apg(){var t=document.getElementById("pt").value.trim(),d=document.getElementById("pd").value;if(!t||!d){document.getElementById("pt").focus();return}S.pg.push({t:t,tk:d,u:document.getElementById("pu").value});save();drawA()}
+function spg(i){var x=S.pg[i];if(x.u==="Bulanan")x.tk=addm(x.tk,1,0);else if(x.u==="Tahunan")x.tk=addm(x.tk,0,1);else S.pg.splice(i,1);save();drawA()}
+function dpg(i){S.pg.splice(i,1);save();drawA()}
+function agj(){var n=document.getElementById("gn").value.trim(),g=parseFloat(document.getElementById("gg").value);if(!n||!(g>0)){document.getElementById("gn").focus();return}S.g.push({n:n,g:g});save();drawA()}
+function dgj(i){S.g.splice(i,1);save();drawA()}
+function gnote(x){return "Gaji "+x.n+" "+ds().slice(0,7)}
+function pgj(i){var x=S.g[i],n=gnote(x);if(S.b.tx.some(function(t){return t.n===n})){AM="Gaji "+esc(x.n)+" bulan ini sudah direkod."}else{S.b.tx.push({d:ds(),j:"K",c:"Gaji Pekerja",a:x.g,k:"Bank/Transfer",s:"Selesai",n:n});save();AM="✅ Gaji "+esc(x.n)+" direkod dalam tab Bisnes."}drawA()}
+function apl(){var n=document.getElementById("pln").value.trim();if(!n){document.getElementById("pln").focus();return}S.pl.push({n:n,a:document.getElementById("pla").value,tel:document.getElementById("plt").value});save();drawA()}
+function dpl(i){S.pl.splice(i,1);save();drawA()}
+function PS(){return '<div><label>Pilih daripada senarai pelanggan</label><select onchange="pp(this.value)"><option value="">-- pilih --</option>'+S.pl.map(function(p,i){return '<option value="'+i+'">'+esc(p.n)+"</option>"}).join("")+'</select><button class="s" style="margin-top:6px" onclick="spp()">Simpan pelanggan ini ke senarai</button></div>'}
+function pp(i){if(i==="")return;var p=S.pl[i];S.d.c={n:p.n,a:p.a,tel:p.tel};save();drawDoc()}
+function spp(){var c=S.d.c;if(!c.n.trim())return;if(!S.pl.some(function(p){return p.n===c.n}))S.pl.push({n:c.n,a:c.a,tel:c.tel});save();drawDoc()}
+function AX(){
+ var o='',rs=S.pg.map(function(x,i){return {x:x,i:i}}).sort(function(a,b){return a.x.tk<b.x.tk?-1:1}),tg=0;
+ o+='<div class="box"><h2>🔔 Peringatan tarikh tetap</h2>'+(AM?'<p>'+AM+'</p>':'')+'<div class="form"><input id="pt" placeholder="Contoh: Bayar cukai"><input id="pd" type="date" aria-label="Tarikh"><select id="pu"><option>Sekali</option><option>Bulanan</option><option>Tahunan</option></select><button class="b" onclick="apg()">Tambah</button></div><div class="sc" style="margin-top:8px"><table><tr><th>Tajuk</th><th>Tarikh</th><th>Ulang</th><th>Status</th><th></th></tr>';
+ if(!rs.length)o+='<tr><td colspan="5" class="mu">Tiada peringatan.</td></tr>';
+ rs.forEach(function(r){o+='<tr><td>'+esc(r.x.t)+'</td><td>'+esc(r.x.tk)+'</td><td>'+r.x.u+'</td><td>'+ntx(dl(r.x.tk))+'</td><td><button class="s" onclick="spg('+r.i+')">Selesai</button> <button class="x" onclick="dpg('+r.i+')" aria-label="Padam">×</button></td></tr>'});
+ o+='</table></div><p class="mu">Peringatan lewat atau dalam 7 hari muncul di atas tab Peribadi dan Bisnes. Tekan Selesai untuk alihkan ke tarikh berikutnya (jika berulang).</p></div>';
+ o+='<div class="box"><h2>👥 Pekerja &amp; gaji</h2><div class="form"><input id="gn" placeholder="Nama pekerja"><input id="gg" type="number" min="0" step="any" placeholder="Gaji sebulan (RM)"><button class="b" onclick="agj()">Tambah</button></div><div class="sc" style="margin-top:8px"><table><tr><th>Pekerja</th><th class="r">Gaji</th><th>Bulan ini</th><th></th></tr>';
+ if(!S.g.length)o+='<tr><td colspan="4" class="mu">Tiada pekerja.</td></tr>';
+ S.g.forEach(function(x,i){tg+=x.g;var pd=S.b.tx.some(function(t){return t.n===gnote(x)});o+='<tr><td>'+esc(x.n)+'</td><td class="r">'+fmt(x.g)+'</td><td>'+(pd?"✅ Dibayar":"Belum")+'</td><td>'+(pd?"":'<button class="s" onclick="pgj('+i+')">Rekod gaji</button> ')+'<button class="x" onclick="dgj('+i+')" aria-label="Padam">×</button></td></tr>'});
+ o+='</table></div><p class="mu">Jumlah gaji sebulan: <b>'+fmt(tg)+'</b>. Rekod gaji masuk ke tab Bisnes sebagai Gaji Pekerja (Selesai) dan tidak akan berganda dalam bulan yang sama. Kos majikan lain seperti KWSP perlu dicatat berasingan.</p></div>';
+ o+='<div class="box"><h2>📒 Senarai pelanggan tetap</h2><div class="form"><input id="pln" placeholder="Nama pelanggan"><input id="pla" placeholder="Alamat"><input id="plt" placeholder="Telefon"><button class="b" onclick="apl()">Tambah</button></div><div class="sc" style="margin-top:8px"><table><tr><th>Nama</th><th>Alamat</th><th>Telefon</th><th></th></tr>';
+ if(!S.pl.length)o+='<tr><td colspan="4" class="mu">Tiada pelanggan.</td></tr>';
+ S.pl.forEach(function(p,i){o+='<tr><td>'+esc(p.n)+'</td><td>'+esc(p.a)+'</td><td>'+esc(p.tel)+'</td><td><button class="x" onclick="dpl('+i+')" aria-label="Padam">×</button></td></tr>'});
+ o+='</table></div><p class="mu">Dalam tab Dokumen, pilih pelanggan daripada senarai ini untuk isi nama, alamat dan telefon secara automatik.</p></div>';
+ return o;
+}
+draw();
+</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){})}</script>
+</body>
+</html>
