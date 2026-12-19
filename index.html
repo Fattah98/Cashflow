@@ -272,7 +272,7 @@ function drawA(){
  if(!a.stok.length)o+='<tr><td colspan="7" class="mu">Tiada item.</td></tr>';
  a.stok.forEach(function(x,i){o+='<tr><td>'+esc(x.n)+'</td><td class="r">'+x.q+'</td><td class="r">'+x.m+'</td><td class="r">'+fmt(x.q*x.h)+'</td><td>'+(x.q<=x.m?'<span class="neg">⚠️ Rendah</span>':'✅ Cukup')+'</td><td><button class="s" onclick="sq('+i+',-1)">−1</button> <button class="s" onclick="sq('+i+',1)">+1</button></td><td><button class="x" onclick="ds2('+i+')" aria-label="Padam">×</button></td></tr>'});
  o+='</table></div><p class="mu">Nilai stok keseluruhan: <b>'+fmt(nv)+'</b></p></div>';
- o+=AX();o+='<div class="box"><h2>💾 Sandaran data</h2><p class="mu">Data disimpan dalam pelayar peranti ini sahaja. Jana kod, salin dan simpan dalam Nota telefon. Tampal semula untuk memulihkan atau pindah ke peranti lain.</p><textarea id="bk" rows="4" style="width:100%"></textarea><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="s" onclick="bj()">Jana kod sandaran</button><button class="s" onclick="bp()">Pulihkan daripada kod</button></div><p class="mu" id="bm"></p></div>';
+ o+=AX();o+='<div class="box"><h2>🧹 Mula baharu</h2><p class="mu">Kosongkan semua transaksi, hutang, stok, pekerja, pelanggan dan peringatan. Bajet, maklumat bisnes dan logo kekal. Buat sandaran dahulu jika perlu.</p><button class="s" onclick="kos()">'+(CF?"Klik lagi untuk sahkan kosongkan semua":"Kosongkan semua data")+'</button></div>';o+='<div class="box"><h2>💾 Sandaran data</h2><p class="mu">Data disimpan dalam pelayar peranti ini sahaja. Jana kod, salin dan simpan dalam Nota telefon. Tampal semula untuk memulihkan atau pindah ke peranti lain.</p><textarea id="bk" rows="4" style="width:100%"></textarea><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="s" onclick="bj()">Jana kod sandaran</button><button class="s" onclick="bp()">Pulihkan daripada kod</button></div><p class="mu" id="bm"></p></div>';
  o+='<div class="box"><h2>📲 Guna seperti app</h2><p class="mu">Aplikasi ini dipasang pada skrin utama dan boleh dibuka tanpa internet. Gunakan sandaran data secara berkala, terutama sebelum membersihkan data pelayar.</p></div>';
  document.getElementById("app").innerHTML=o;cr();
 }
@@ -312,6 +312,9 @@ function AX(){
  o+='</table></div><p class="mu">Dalam tab Dokumen, pilih pelanggan daripada senarai ini untuk isi nama, alamat dan telefon secara automatik.</p></div>';
  return o;
 }
+var CF=false;
+function kos(){if(!CF){CF=true;drawA();return}CF=false;S.p.tx=[];S.b.tx=[];S.h=[];S.a.stok=[];S.pl=[];S.g=[];S.pg=[];var d=S.d;d.c={n:"",a:"",tel:""};d.it=[{d:"",q:1,p:0}];d.sah="";d.dk=0;d.tx=0;d.t="Quotation";d.no="QT-"+now.getFullYear()+"-001";d.tk=ds();save();AM="\u2705 Semua data dikosongkan. Sedia untuk mula.";drawA()}
+
 draw();
 </script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){})}</script>
